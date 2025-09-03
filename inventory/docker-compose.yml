@@ -1,0 +1,25 @@
+
+version: '3.8'
+services:
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: inventory-app
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - DB_URL=jdbc:postgresql://host.docker.internal:5432/mydb
+      - DB_USERNAME=postgres
+      - DB_PASSWORD=password123
+      - DB_DRIVER=org.postgresql.Driver
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+    # Conectar à rede externa do PostgreSQL (se necessário)
+    # networks:
+    #   - postgres_network
+
+# Se o PostgreSQL estiver em uma rede específica, descomente:
+# networks:
+#   postgres_network:
+#     external: true
